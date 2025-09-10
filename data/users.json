@@ -6,7 +6,7 @@
     "storeName": "Negozio Demo 1",
     "currency": "eur",
     "logoUrl": "",
-    "successUrl": "http://localhost:3000/success",
-    "cancelUrl": "http://localhost:3000/"
+    "successUrl": "https://pos-multi-negozio.onrender.com/success",
+    "cancelUrl": "https://pos-multi-negozio.onrender.com/cancel"
   }
 ]
