@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= config.storeName %> - POS</title>
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body class="p-4 bg-gray-50 text-gray-800">
+  <h1 class="text-xl font-bold mb-2">Benvenuto, <%= config.storeName %></h1>
+  <form id="pos-form" class="space-y-4">
+    <input type="text" name="description" placeholder="Descrizione prodotto" class="border p-2 w-full" required>
+    <input type="number" name="amount" placeholder="Importo (€)" step="0.01" class="border p-2 w-full" required>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Crea pagamento</button>
+  </form>
+  <div id="payment-result" class="mt-4 space-y-4"></div>
+  <script>
+    const form = document.getElementById('pos-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const description = formData.get('description');
+      const amount = parseFloat(formData.get('amount'));
+      const res = await fetch('/create-checkout-session?user=<%= config.id %>', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description, amount })
+      });
+      const data = await res.json();
+      document.getElementById('payment-result').innerHTML = `
+        <a href="${data.url}" target="_blank" class="text-green-600 underline">Vai al pagamento</a>
+        <div><img src="/qr?url=${encodeURIComponent(data.url)}" alt="QR Code di pagamento" class="mt-2 border"></div>
+      `;
+    });
+  </script>
+</body>
+</html>

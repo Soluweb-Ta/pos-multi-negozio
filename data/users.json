@@ -1,0 +1,12 @@
+[
+  {
+    "id": "demo1",
+    "email": "demo1@pos.it",
+    "password": "demo",
+    "storeName": "Negozio Demo 1",
+    "currency": "eur",
+    "logoUrl": "",
+    "successUrl": "http://localhost:3000/success",
+    "cancelUrl": "http://localhost:3000/"
+  }
+]
